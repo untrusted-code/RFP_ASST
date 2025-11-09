@@ -10,6 +10,7 @@ const ReviewInterface = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -55,7 +56,9 @@ const ReviewInterface = () => {
 
     try {
       setSaving(true);
-      await rfpAPI.updateQuestion(id, currentQuestion.id, updates);
+      console.log('Updating question:', currentQuestion.id, 'with:', updates);
+      const response = await rfpAPI.updateQuestion(id, currentQuestion.id, updates);
+      console.log('Update response:', response);
 
       // Update local state
       const updatedQuestions = [...questions];
@@ -65,9 +68,14 @@ const ReviewInterface = () => {
         user_edited: true,
       };
       setQuestions(updatedQuestions);
+      setHasUnsavedChanges(false);
     } catch (error) {
       console.error('Error updating question:', error);
-      alert('Failed to save changes');
+      console.error('Error response:', error.response?.data);
+      // Only show alert if it's not a navigation interruption
+      if (error.message !== 'Network Error') {
+        alert(`Failed to save changes: ${error.response?.data?.detail || error.message}`);
+      }
     } finally {
       setSaving(false);
     }
@@ -76,12 +84,14 @@ const ReviewInterface = () => {
   const handleNext = () => {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
+      setHasUnsavedChanges(false);
     }
   };
 
   const handlePrevious = () => {
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
+      setHasUnsavedChanges(false);
     }
   };
 
@@ -270,10 +280,17 @@ const ReviewInterface = () => {
                   const updatedQuestions = [...questions];
                   updatedQuestions[currentIndex].answer = e.target.value;
                   setQuestions(updatedQuestions);
+                  setHasUnsavedChanges(true);
                 }}
-                onBlur={() => {
-                  if (currentQuestion.answer) {
-                    handleAnswerUpdate({ answer: currentQuestion.answer });
+                onBlur={async () => {
+                  if (currentQuestion.answer && hasUnsavedChanges) {
+                    try {
+                      await handleAnswerUpdate({ answer: currentQuestion.answer });
+                      setHasUnsavedChanges(false);
+                    } catch (error) {
+                      // Silently fail on navigation - user is leaving anyway
+                      console.log('Save interrupted by navigation');
+                    }
                   }
                 }}
                 className="w-full px-4 py-3 border border-claude-tan rounded-lg focus:outline-none focus:ring-2 focus:ring-claude-orange min-h-[150px] font-sans"
@@ -293,9 +310,20 @@ const ReviewInterface = () => {
             </div>
 
             {/* Save Indicator */}
-            {saving && (
-              <div className="mt-4 text-sm text-claude-orange">Saving...</div>
-            )}
+            <div className="mt-4 flex items-center space-x-2">
+              {saving && (
+                <div className="text-sm text-claude-orange flex items-center">
+                  <div className="animate-spin rounded-full h-3 w-3 border-2 border-claude-orange border-t-transparent mr-2"></div>
+                  Saving...
+                </div>
+              )}
+              {hasUnsavedChanges && !saving && (
+                <div className="text-sm text-yellow-600">Unsaved changes</div>
+              )}
+              {!hasUnsavedChanges && !saving && currentQuestion.user_edited && (
+                <div className="text-sm text-green-600">✓ Saved</div>
+              )}
+            </div>
           </div>
 
           {/* Navigation Footer */}

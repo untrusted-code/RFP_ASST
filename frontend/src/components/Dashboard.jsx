@@ -25,6 +25,20 @@ const Dashboard = () => {
     }
   };
 
+  const handleDelete = async (rfpId, filename) => {
+    if (!window.confirm(`Are you sure you want to delete "${filename}"?`)) {
+      return;
+    }
+
+    try {
+      await rfpAPI.delete(rfpId);
+      await loadRFPs(); // Reload the list
+    } catch (error) {
+      console.error('Error deleting RFP:', error);
+      alert(`Failed to delete RFP: ${error.response?.data?.detail || error.message}`);
+    }
+  };
+
   const getStatusBadge = (status) => {
     const badges = {
       uploaded: 'bg-blue-100 text-blue-800',
@@ -109,11 +123,13 @@ const Dashboard = () => {
             {rfps.map((rfp) => (
               <div
                 key={rfp.id}
-                className="px-6 py-4 hover:bg-claude-cream cursor-pointer transition-colors"
-                onClick={() => navigate(`/rfp/${rfp.id}`)}
+                className="px-6 py-4 hover:bg-claude-cream transition-colors group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex-1">
+                  <div
+                    className="flex-1 cursor-pointer"
+                    onClick={() => navigate(`/rfp/${rfp.id}`)}
+                  >
                     <div className="flex items-center space-x-3">
                       <h4 className="text-lg font-semibold text-claude-brown">
                         {rfp.filename}
@@ -143,25 +159,51 @@ const Dashboard = () => {
                     </div>
                   </div>
 
-                  {/* Progress Bar */}
-                  {rfp.total_questions > 0 && (
-                    <div className="ml-6 w-48">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-medium text-claude-brown">
-                          {getProgressPercentage(rfp)}%
-                        </span>
-                        <span className="text-xs text-claude-brown opacity-70">
-                          {rfp.answered_questions}/{rfp.total_questions}
-                        </span>
+                  {/* Progress Bar and Actions */}
+                  <div className="flex items-center space-x-4">
+                    {rfp.total_questions > 0 && (
+                      <div className="w-48">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-medium text-claude-brown">
+                            {getProgressPercentage(rfp)}%
+                          </span>
+                          <span className="text-xs text-claude-brown opacity-70">
+                            {rfp.answered_questions}/{rfp.total_questions}
+                          </span>
+                        </div>
+                        <div className="w-full bg-claude-tan rounded-full h-2">
+                          <div
+                            className="bg-claude-orange h-2 rounded-full transition-all"
+                            style={{ width: `${getProgressPercentage(rfp)}%` }}
+                          ></div>
+                        </div>
                       </div>
-                      <div className="w-full bg-claude-tan rounded-full h-2">
-                        <div
-                          className="bg-claude-orange h-2 rounded-full transition-all"
-                          style={{ width: `${getProgressPercentage(rfp)}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  )}
+                    )}
+
+                    {/* Delete Button */}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDelete(rfp.id, rfp.filename);
+                      }}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg"
+                      title="Delete RFP"
+                    >
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

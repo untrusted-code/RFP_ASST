@@ -7,6 +7,7 @@ The questions_json field is the single source of truth for all questions and ans
 
 from sqlalchemy import Column, Integer, String, Text, TIMESTAMP, JSON
 from sqlalchemy.sql import func
+from sqlalchemy.orm.attributes import flag_modified
 from datetime import datetime
 
 from database import Base
@@ -221,13 +222,13 @@ class RFPDocument(Base):
             if q.get("id") == question_id:
                 # Update fields
                 questions[i].update(updates)
-                
+
                 # Mark questions_json as modified for SQLAlchemy
-                self.questions_json = dict(self.questions_json)
-                
+                flag_modified(self, "questions_json")
+
                 # Update statistics
                 self.update_statistics()
-                
+
                 return True
-        
+
         return False
