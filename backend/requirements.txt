@@ -1,0 +1,55 @@
+# ============================================================================
+# RFP Assistant - Python Dependencies (UNPINNED - RECOMMENDED)
+# ============================================================================
+# FastAPI Backend Requirements
+# Python 3.11+ required
+#
+# No version pins - installs latest compatible versions
+# Better for development and Python 3.13+ compatibility
+# ============================================================================
+
+# Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+sqlalchemy
+psycopg2-binary
+alembic
+
+# Configuration
+python-dotenv
+pydantic
+pydantic-settings
+
+# Document Processing
+python-docx
+pdfplumber
+openpyxl
+Pillow
+
+# LLM Integration
+openai
+anthropic
+
+# Utilities
+python-dateutil
+aiofiles
+
+# Development (optional)
+pytest
+pytest-asyncio
+httpx
+black
+pylint
+
+# ============================================================================
+# Installation:
+# ============================================================================
+#
+# python -m pip install --upgrade pip
+# pip install -r requirements.txt
+#
+# That's it!
+# ============================================================================

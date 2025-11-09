@@ -305,7 +305,8 @@ def export_rfp(
     if not rfp:
         raise HTTPException(status_code=404, detail="RFP not found")
     
-    # TODO: Implement actual export logic in Phase 1
+    # FUTURE: Implement actual export logic in Phase 1
+
     # This would involve:
     # 1. Loading original document
     # 2. Inserting answers at appropriate locations
@@ -358,7 +359,7 @@ def delete_rfp(rfp_id: int, db: Session = Depends(get_db)):
     if not rfp:
         raise HTTPException(status_code=404, detail="RFP not found")
     
-    # TODO: Delete associated file from disk
+    # FUTURE: Delete associated file from disk
     
     db.delete(rfp)
     db.commit()

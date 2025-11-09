@@ -6,13 +6,23 @@ Uses Pydantic Settings for validation and type safety.
 """
 
 from pydantic_settings import BaseSettings
-from pydantic import Field
+from pydantic import Field, ConfigDict
 from typing import List
 import os
 
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
+
+    # ========================================================================
+    # PYDANTIC CONFIGURATION
+    # ========================================================================
+    model_config = ConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore"  # Ignore extra fields in .env file
+    )
     
     # ========================================================================
     # DATABASE CONFIGURATION
@@ -125,16 +135,6 @@ class Settings(BaseSettings):
         os.makedirs(self.export_dir, exist_ok=True)
         print(f"✅ Upload directory: {self.upload_dir}")
         print(f"✅ Export directory: {self.export_dir}")
-    
-    # ========================================================================
-    # CONFIGURATION
-    # ========================================================================
-    
-    class Config:
-        """Pydantic configuration."""
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = False
 
 
 # ============================================================================

@@ -196,12 +196,12 @@ Return ONLY the JSON object, nothing else."""
     
     @staticmethod
     def _build_matching_prompt(
-        questions: List[str], 
+        questions: List[str],
         qa_library: List[Dict[str, Any]]
     ) -> str:
         """Build prompt for question matching."""
         qa_list = "\n".join([
-            f"{qa['id']}. Q: {qa['question'][:100]}..."
+            f"{qa['id']}. Q: {qa['question']}"
             for qa in qa_library
         ])
         

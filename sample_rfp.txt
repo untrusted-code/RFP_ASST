@@ -1,0 +1,92 @@
+REQUEST FOR PROPOSAL
+Technology Services Provider
+RFP Number: RFP-2025-001
+Issue Date: November 9, 2025
+
+================================================================================
+SECTION 1: COMPANY INFORMATION
+================================================================================
+
+1.1 What is your company's legal business name?
+
+1.2 How many years has your company been in business?
+
+1.3 What is your company's annual revenue for the last fiscal year?
+
+1.4 Please provide the number of full-time employees in your organization.
+
+1.5 What is your company's primary business address?
+
+================================================================================
+SECTION 2: TECHNICAL CAPABILITIES
+================================================================================
+
+2.1 Do you have experience with cloud infrastructure services (AWS, Azure, GCP)?
+
+2.2 What programming languages does your development team specialize in?
+
+2.3 Can you provide details about your software development methodology (Agile, Scrum, etc.)?
+
+2.4 What is your approach to quality assurance and testing?
+
+2.5 Do you offer 24/7 technical support? If yes, please describe your support model.
+
+================================================================================
+SECTION 3: SECURITY AND COMPLIANCE
+================================================================================
+
+3.1 Is your organization SOC 2 Type II certified?
+
+3.2 What security measures do you have in place to protect client data?
+
+3.3 Do you conduct regular security audits? If yes, how frequently?
+
+3.4 Are you compliant with GDPR, HIPAA, or other regulatory frameworks?
+
+3.5 What is your data backup and disaster recovery plan?
+
+================================================================================
+SECTION 4: PROJECT EXPERIENCE
+================================================================================
+
+4.1 Please provide details of three similar projects completed in the last two years.
+
+4.2 What is the largest project (in budget and scope) your company has delivered?
+
+4.3 Can you provide client references from similar engagements?
+
+4.4 Have you ever missed a project deadline? If yes, please explain the circumstances.
+
+================================================================================
+SECTION 5: PRICING AND TERMS
+================================================================================
+
+5.1 What is your standard hourly rate for senior developers?
+
+5.2 Do you offer fixed-price project pricing? Please explain your pricing models.
+
+5.3 What are your payment terms (NET 30, NET 60, etc.)?
+
+5.4 What is your policy on contract termination and notice period?
+
+5.5 Do you require a retainer or deposit to begin work?
+
+================================================================================
+SECTION 6: ADDITIONAL INFORMATION
+================================================================================
+
+6.1 What makes your company unique compared to competitors?
+
+6.2 Are you open to working with our preferred vendors and tools?
+
+6.3 What is your typical project onboarding timeline?
+
+6.4 Do you have any current capacity constraints or availability concerns?
+
+================================================================================
+END OF RFP
+================================================================================
+
+Please submit your response by November 30, 2025.
+All questions must be answered completely.
+Incomplete submissions will not be considered.

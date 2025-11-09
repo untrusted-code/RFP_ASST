@@ -9,6 +9,7 @@ Endpoints for Q&A library management:
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from typing import List
 import logging
 import csv
@@ -217,7 +218,7 @@ def get_qa_statistics(db: Session = Depends(get_db)):
     category_counts = {}
     categories = db.query(
         QALibrary.category,
-        db.func.count(QALibrary.id)
+        func.count(QALibrary.id)
     ).group_by(QALibrary.category).all()
     
     for category, count in categories:

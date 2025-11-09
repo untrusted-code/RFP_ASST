@@ -186,13 +186,10 @@ async def health_check():
 # IMPORT AND INCLUDE ROUTERS
 # ============================================================================
 
-# Note: API routers will be imported here once they are created
-# For now, we have the basic app structure ready
+from api import rfp_router, qa_library_router
 
-# Example of how routers will be added:
-# from api import rfp_router, qa_library_router
-# app.include_router(rfp_router, prefix="/api/rfp", tags=["RFP"])
-# app.include_router(qa_library_router, prefix="/api/qa-library", tags=["Q&A Library"])
+app.include_router(rfp_router, tags=["RFP"])
+app.include_router(qa_library_router, tags=["Q&A Library"])
 
 
 # ============================================================================

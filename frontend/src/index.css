@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar styling for Claude-inspired theme */
+@layer utilities {
+  .scrollbar-claude {
+    scrollbar-width: thin;
+    scrollbar-color: #D97706 #F4EFE6;
+  }
+
+  .scrollbar-claude::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-claude::-webkit-scrollbar-track {
+    background: #F4EFE6;
+  }
+
+  .scrollbar-claude::-webkit-scrollbar-thumb {
+    background: #D97706;
+    border-radius: 4px;
+  }
+
+  .scrollbar-claude::-webkit-scrollbar-thumb:hover {
+    background: #B45309;
+  }
+}
+
+body {
+  @apply bg-claude-cream-light text-claude-charcoal;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

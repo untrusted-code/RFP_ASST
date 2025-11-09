@@ -1,0 +1,31 @@
+question,answer,category
+"What is your company's legal business name?","[Replace with your legal business name, including LLC/Inc/Corp]",company
+"What year was your company founded?","[Replace with founding year and brief history]",company
+"How many employees does your company have?","[Replace with current employee count and breakdown]",company
+"Where is your company headquarters located?","[Replace with your full headquarters address]",company
+"What is your company's annual revenue?","[Replace with latest annual revenue figures]",financial
+"What is your company's DUNS number?","[Replace with your DUNS number if applicable]",company
+"What is your primary business focus?","[Replace with description of your main services/products]",services
+"What industries do you serve?","[Replace with list of industries you work with]",services
+"What is your track record with similar projects?","[Replace with number of projects, success rate, client retention stats]",company
+"Can you provide client references?","[Replace with reference policy and types of references available]",company
+"What is your largest completed project?","[Replace with details of largest project by budget/scope]",company
+"What cloud platforms does your solution support?","[Replace with AWS/Azure/GCP/On-prem options]",technical
+"What programming languages and frameworks do you use?","[Replace with your technology stack]",technical
+"What APIs and integrations do you offer?","[Replace with integration capabilities]",technical
+"How does your solution scale?","[Replace with scalability approach and capacity]",technical
+"What are your system uptime guarantees?","[Replace with SLA commitments and uptime history]",technical
+"Describe your company's cybersecurity approach.","[Replace with security measures, encryption, monitoring]",security
+"What compliance certifications does your company hold?","[Replace with SOC2/ISO27001/HIPAA/GDPR certifications]",compliance
+"How do you handle data privacy?","[Replace with privacy policies and data handling procedures]",compliance
+"What is your disaster recovery plan?","[Replace with backup, RTO, RPO, and DR procedures]",security
+"What security audits do you conduct?","[Replace with audit frequency and third-party assessments]",security
+"What are your support hours and response times?","[Replace with support tier details and SLA response times]",support
+"Do you provide training for users?","[Replace with training options: onboarding, ongoing, custom]",support
+"What is your implementation timeline?","[Replace with typical timeline from contract to go-live]",services
+"What is your pricing model?","[Replace with subscription/usage/license pricing options]",pricing
+"What payment terms do you offer?","[Replace with NET 30/60, payment methods accepted]",pricing
+"Do you require a retainer or deposit?","[Replace with upfront payment requirements]",pricing
+"What is your contract termination policy?","[Replace with notice period and termination terms]",pricing
+"What project management methodology do you use?","[Replace with Agile/Scrum/Waterfall approach]",services
+"What is your quality assurance process?","[Replace with testing approach and QA procedures]",technical
