@@ -285,6 +285,41 @@ def update_question(
     )
 
 
+@router.put("/{rfp_id}/status", response_model=StatusResponse)
+def update_rfp_status(
+    rfp_id: int,
+    status_update: dict,
+    db: Session = Depends(get_db)
+):
+    """Update RFP status (e.g., from 'review' to 'completed')."""
+    rfp = db.query(RFPDocument).filter(RFPDocument.id == rfp_id).first()
+    if not rfp:
+        raise HTTPException(status_code=404, detail="RFP not found")
+
+    new_status = status_update.get("status")
+    if not new_status:
+        raise HTTPException(status_code=400, detail="Status is required")
+
+    # Validate status
+    valid_statuses = ["uploaded", "processing", "review", "completed", "error"]
+    if new_status not in valid_statuses:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid status. Must be one of: {', '.join(valid_statuses)}"
+        )
+
+    rfp.status = new_status
+    db.commit()
+
+    logger.info(f"RFP {rfp_id} status updated to: {new_status}")
+
+    return StatusResponse(
+        success=True,
+        message=f"RFP status updated to '{new_status}'",
+        data={"rfp_id": rfp_id, "status": new_status}
+    )
+
+
 # ============================================================================
 # EXPORT ENDPOINTS
 # ============================================================================

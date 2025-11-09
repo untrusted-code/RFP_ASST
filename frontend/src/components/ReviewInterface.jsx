@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { rfpAPI } from '../services/api';
+import QuestionCard from './QuestionCard';
 
 const ReviewInterface = () => {
   const { id } = useParams();
@@ -13,6 +14,8 @@ const ReviewInterface = () => {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [filter, setFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [viewMode, setViewMode] = useState('gallery'); // 'gallery' or 'single'
+  const [completing, setCompleting] = useState(false);
 
   useEffect(() => {
     loadRFP();
@@ -95,11 +98,65 @@ const ReviewInterface = () => {
     }
   };
 
+  const handleCardSelect = (index) => {
+    setCurrentIndex(index);
+    setViewMode('single');
+    setHasUnsavedChanges(false);
+  };
+
+  const handleQuickUpdate = async (questionIndex, updates) => {
+    try {
+      const question = questions[questionIndex];
+      await rfpAPI.updateQuestion(id, question.id, updates);
+
+      // Update local state
+      const updatedQuestions = [...questions];
+      updatedQuestions[questionIndex] = {
+        ...updatedQuestions[questionIndex],
+        ...updates,
+      };
+      setQuestions(updatedQuestions);
+    } catch (error) {
+      console.error('Error updating question:', error);
+      alert(`Failed to update: ${error.response?.data?.detail || error.message}`);
+    }
+  };
+
+  const handleMarkComplete = async () => {
+    const unansweredCount = questions.filter(q => !q.answer).length;
+    const needsReviewCount = questions.filter(q => q.status === 'needs_research').length;
+
+    let confirmMessage = `Are you sure you want to mark this RFP as complete?`;
+    if (unansweredCount > 0) {
+      confirmMessage += `\n\n${unansweredCount} question(s) are still unanswered.`;
+    }
+    if (needsReviewCount > 0) {
+      confirmMessage += `\n${needsReviewCount} question(s) are marked as "Needs Research".`;
+    }
+
+    if (!window.confirm(confirmMessage)) {
+      return;
+    }
+
+    try {
+      setCompleting(true);
+      // Update RFP status to completed
+      await rfpAPI.updateStatus(id, 'completed');
+
+      // Navigate back to dashboard
+      navigate('/');
+    } catch (error) {
+      console.error('Error marking RFP as complete:', error);
+      alert(`Failed to mark as complete: ${error.response?.data?.detail || error.message}`);
+      setCompleting(false);
+    }
+  };
+
   const filteredQuestions = questions.filter((q) => {
     // Apply filter
-    if (filter === 'answered' && !q.answer) return false;
-    if (filter === 'pending' && q.answer) return false;
-    if (filter === 'low-confidence' && (!q.confidence || q.confidence >= 70)) return false;
+    if (filter === 'approved' && q.status !== 'approved') return false;
+    if (filter === 'needs-review' && q.status === 'approved') return false;
+    // 'all' shows everything
 
     // Apply search
     if (searchTerm && !q.text.toLowerCase().includes(searchTerm.toLowerCase())) {
@@ -155,9 +212,38 @@ const ReviewInterface = () => {
               {rfp.filename}
             </h2>
           </div>
-          <button className="bg-claude-orange hover:bg-claude-orange-dark text-white px-4 py-2 rounded-lg transition-colors">
-            Export ▼
-          </button>
+          <div className="flex items-center space-x-3">
+            {/* View Toggle */}
+            <div className="flex bg-claude-tan rounded-lg p-1">
+              <button
+                onClick={() => setViewMode('gallery')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  viewMode === 'gallery'
+                    ? 'bg-claude-orange text-white'
+                    : 'text-claude-brown hover:bg-claude-cream'
+                }`}
+              >
+                Card View
+              </button>
+              <button
+                onClick={() => setViewMode('single')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  viewMode === 'single'
+                    ? 'bg-claude-orange text-white'
+                    : 'text-claude-brown hover:bg-claude-cream'
+                }`}
+              >
+                Single View
+              </button>
+            </div>
+            <button
+              onClick={handleMarkComplete}
+              disabled={completing}
+              className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {completing ? 'Completing...' : 'Mark Complete'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -180,19 +266,36 @@ const ReviewInterface = () => {
       <div className="bg-white rounded-lg shadow-md p-4 mb-6 border border-claude-tan">
         <div className="flex flex-wrap gap-4 items-center">
           <div className="flex space-x-2">
-            {['all', 'answered', 'pending', 'low-confidence'].map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  filter === f
-                    ? 'bg-claude-orange text-white'
-                    : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
-                }`}
-              >
-                {f.charAt(0).toUpperCase() + f.slice(1).replace('-', ' ')}
-              </button>
-            ))}
+            <button
+              onClick={() => setFilter('all')}
+              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                filter === 'all'
+                  ? 'bg-claude-orange text-white'
+                  : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
+              }`}
+            >
+              All
+            </button>
+            <button
+              onClick={() => setFilter('approved')}
+              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                filter === 'approved'
+                  ? 'bg-claude-orange text-white'
+                  : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
+              }`}
+            >
+              Approved
+            </button>
+            <button
+              onClick={() => setFilter('needs-review')}
+              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                filter === 'needs-review'
+                  ? 'bg-claude-orange text-white'
+                  : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
+              }`}
+            >
+              Needs Review
+            </button>
           </div>
           <input
             type="text"
@@ -204,8 +307,29 @@ const ReviewInterface = () => {
         </div>
       </div>
 
-      {/* Question Review Card */}
-      {currentQuestion && (
+      {/* Card Gallery View */}
+      {viewMode === 'gallery' && (
+        <div className="grid grid-cols-2 gap-4">
+          {filteredQuestions.length === 0 ? (
+            <div className="col-span-2 text-center py-12">
+              <p className="text-claude-brown opacity-70">No questions match the current filter.</p>
+            </div>
+          ) : (
+            filteredQuestions.map((question, idx) => (
+              <QuestionCard
+                key={question.id}
+                question={question}
+                index={questions.indexOf(question)}
+                onSelect={handleCardSelect}
+                onUpdate={(updates) => handleQuickUpdate(questions.indexOf(question), updates)}
+              />
+            ))
+          )}
+        </div>
+      )}
+
+      {/* Single Question Review View */}
+      {viewMode === 'single' && currentQuestion && (
         <div className="bg-white rounded-lg shadow-lg border border-claude-tan">
           {/* Question Header */}
           <div className="px-6 py-4 border-b border-claude-tan bg-claude-cream">

@@ -59,6 +59,12 @@ export const rfpAPI = {
     return response.data;
   },
 
+  // Update RFP status
+  updateStatus: async (rfpId, status) => {
+    const response = await api.put(`/api/rfp/${rfpId}/status`, { status });
+    return response.data;
+  },
+
   // Delete RFP
   delete: async (rfpId) => {
     const response = await api.delete(`/api/rfp/${rfpId}`);
