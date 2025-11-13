@@ -5,10 +5,24 @@ const UploadModal = ({ onClose, onSuccess }) => {
   const [file, setFile] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [llmProvider, setLlmProvider] = useState('openai');
-  const [llmModel, setLlmModel] = useState('');
+  const [llmModel, setLlmModel] = useState('gpt-3.5-turbo');
   const [uploading, setUploading] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState(null);
+
+  // Model options with cost indicators
+  const modelOptions = {
+    openai: [
+      { value: 'gpt-3.5-turbo', label: 'GPT-3.5 Turbo', cost: '$' },
+      { value: 'gpt-4o-mini', label: 'GPT-4o Mini', cost: '$' },
+      { value: 'gpt-4o', label: 'GPT-4o', cost: '$$' },
+      { value: 'gpt-4-turbo', label: 'GPT-4 Turbo', cost: '$$$' },
+    ],
+    anthropic: [
+      { value: 'claude-3-5-haiku-20241022', label: 'Claude 3.5 Haiku', cost: '$' },
+      { value: 'claude-sonnet-4-20250514', label: 'Claude Sonnet 4 (Best)', cost: '$$' },
+    ],
+  };
 
   const handleDragEnter = (e) => {
     e.preventDefault();
@@ -46,6 +60,16 @@ const UploadModal = ({ onClose, onSuccess }) => {
     }
   };
 
+  const handleProviderChange = (newProvider) => {
+    setLlmProvider(newProvider);
+    // Set default model for the provider
+    if (newProvider === 'openai') {
+      setLlmModel('gpt-3.5-turbo');
+    } else {
+      setLlmModel('claude-3-5-haiku-20241022');
+    }
+  };
+
   const handleUpload = async () => {
     if (!file) {
       setError('Please select a file to upload');
@@ -64,7 +88,7 @@ const UploadModal = ({ onClose, onSuccess }) => {
       setProcessing(true);
 
       // Start processing
-      await rfpAPI.process(rfpId, llmProvider, llmModel || null);
+      await rfpAPI.process(rfpId, llmProvider, llmModel);
 
       // Success
       onSuccess();
@@ -191,29 +215,34 @@ const UploadModal = ({ onClose, onSuccess }) => {
               </label>
               <select
                 value={llmProvider}
-                onChange={(e) => setLlmProvider(e.target.value)}
+                onChange={(e) => handleProviderChange(e.target.value)}
                 className="w-full px-3 py-2 border border-claude-tan rounded-lg focus:outline-none focus:ring-2 focus:ring-claude-orange"
                 disabled={uploading || processing}
               >
                 <option value="openai">OpenAI</option>
-                <option value="anthropic">Anthropic</option>
+                <option value="anthropic">Anthropic (Claude)</option>
               </select>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-claude-brown mb-1">
-                Model (optional)
+                Model
               </label>
-              <input
-                type="text"
+              <select
                 value={llmModel}
                 onChange={(e) => setLlmModel(e.target.value)}
-                placeholder={
-                  llmProvider === 'openai' ? 'gpt-3.5-turbo' : 'claude-haiku-3-5-20241022'
-                }
                 className="w-full px-3 py-2 border border-claude-tan rounded-lg focus:outline-none focus:ring-2 focus:ring-claude-orange"
                 disabled={uploading || processing}
-              />
+              >
+                {modelOptions[llmProvider].map((model) => (
+                  <option key={model.value} value={model.value}>
+                    {model.label} {model.cost}
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-claude-brown opacity-60 mt-1">
+                $ = Cheapest, $$ = Moderate, $$$ = Expensive
+              </p>
             </div>
           </div>
 

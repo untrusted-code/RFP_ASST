@@ -262,50 +262,52 @@ const ReviewInterface = () => {
         </div>
       </div>
 
-      {/* Filters and Search */}
-      <div className="bg-white rounded-lg shadow-md p-4 mb-6 border border-claude-tan">
-        <div className="flex flex-wrap gap-4 items-center">
-          <div className="flex space-x-2">
-            <button
-              onClick={() => setFilter('all')}
-              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                filter === 'all'
-                  ? 'bg-claude-orange text-white'
-                  : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
-              }`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => setFilter('approved')}
-              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                filter === 'approved'
-                  ? 'bg-claude-orange text-white'
-                  : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
-              }`}
-            >
-              Approved
-            </button>
-            <button
-              onClick={() => setFilter('needs-review')}
-              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                filter === 'needs-review'
-                  ? 'bg-claude-orange text-white'
-                  : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
-              }`}
-            >
-              Needs Review
-            </button>
+      {/* Filters and Search - Only show in gallery view */}
+      {viewMode === 'gallery' && (
+        <div className="bg-white rounded-lg shadow-md p-4 mb-6 border border-claude-tan">
+          <div className="flex flex-wrap gap-4 items-center">
+            <div className="flex space-x-2">
+              <button
+                onClick={() => setFilter('all')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  filter === 'all'
+                    ? 'bg-claude-orange text-white'
+                    : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
+                }`}
+              >
+                All
+              </button>
+              <button
+                onClick={() => setFilter('approved')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  filter === 'approved'
+                    ? 'bg-claude-orange text-white'
+                    : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
+                }`}
+              >
+                Approved
+              </button>
+              <button
+                onClick={() => setFilter('needs-review')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  filter === 'needs-review'
+                    ? 'bg-claude-orange text-white'
+                    : 'bg-claude-tan text-claude-brown hover:bg-claude-orange hover:text-white'
+                }`}
+              >
+                Needs Review
+              </button>
+            </div>
+            <input
+              type="text"
+              placeholder="Search questions..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="flex-1 min-w-[200px] px-4 py-2 border border-claude-tan rounded-lg focus:outline-none focus:ring-2 focus:ring-claude-orange"
+            />
           </div>
-          <input
-            type="text"
-            placeholder="Search questions..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="flex-1 min-w-[200px] px-4 py-2 border border-claude-tan rounded-lg focus:outline-none focus:ring-2 focus:ring-claude-orange"
-          />
         </div>
-      </div>
+      )}
 
       {/* Card Gallery View */}
       {viewMode === 'gallery' && (
